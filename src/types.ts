@@ -121,3 +121,5 @@ export type DBRow = {
 };
 
 export type DBResult = Array<DBRow>;
+
+export type ServerStatus = "online" | "offline" | "unknown";

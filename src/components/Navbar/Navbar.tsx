@@ -9,6 +9,7 @@ import About from "../About";
 import Calendar from "../Calendar";
 import ExportImport from "../ExportImport";
 import { FiDatabase } from "react-icons/fi";
+import StatusIndicator from "../StatusIndicator";
 
 export default function Navbar() {
   return (
@@ -35,6 +36,7 @@ export default function Navbar() {
           <About />
           <Changelog />
           <HowToPlay />
+          <StatusIndicator />
         </div>
       </div>
     </nav>

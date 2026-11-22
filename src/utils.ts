@@ -1,7 +1,8 @@
 import random, { Random } from "random";
-import { Album, Game, Song } from "./types";
+import { Album, Game, ServerStatus, Song } from "./types";
 import { getDayOfYear } from "date-fns";
 import { fetchDailySongs } from "./api";
+import { useEffect, useState } from "react";
 
 const baseDate = new Date(2025, 0, 2);
 const today = new Date();
@@ -80,6 +81,24 @@ function getLBirthdaySong(albums: Album[]): Song | undefined {
 }
 
 const dailySongsPromise = fetchDailySongs();
+
+function useServerStatus(): ServerStatus {
+  const [status, setStatus] = useState<ServerStatus>("unknown");
+
+  useEffect(() => {
+    dailySongsPromise
+      .then((value) => {
+        if (value === null) {
+          setStatus("offline");
+        } else {
+          setStatus("online");
+        }
+      })
+      .catch(() => setStatus("offline"));
+  }, []);
+
+  return status;
+}
 
 async function getTodaysSong(albums: Album[], game: Game): Promise<Song> {
   const dailySongs = await dailySongsPromise;
@@ -212,4 +231,5 @@ export {
   getSimplePlayerState,
   contextToList,
   updateCalendar,
+  useServerStatus
 };

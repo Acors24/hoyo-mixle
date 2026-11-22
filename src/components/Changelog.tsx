@@ -4,6 +4,12 @@ import Dialog from "./Dialog";
 
 const history = [
   {
+    date: "2026-11-22",
+    changes: [
+      'Added a server status indicator in the bottom-left corner; green = "all good", red = "server didn\'t respond (history and proper dailies unavailable)"',
+    ],
+  },
+  {
     date: "2026-11-13",
     changes: ['Added "A Lyght of the Mone for Thee" album (Genshin Impact)'],
   },
