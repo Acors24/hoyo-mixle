@@ -5126,5 +5126,32 @@
         "context": "Instrumental version of \"Gambit\""
       }
     ]
+  },
+  {
+    "title": "Triple Threat",
+    "songs": [
+      {
+        "id": 449,
+        "title": "Triple Threat (feat. Kat Leon)",
+        "playedAt": ["Media"],
+        "type": "Character",
+        "region": "Roscaelifer",
+        "youtubeId": "bxPIFfCY72M",
+        "spotifyId": "5oR8anFlBkUHmqrwK7xLwm",
+        "fandomUrl": "Triple_Threat",
+        "context": "Sunbringer EP"
+      },
+      {
+        "id": 450,
+        "title": "Triple Threat (Instrumental)",
+        "playedAt": ["Media"],
+        "type": "Character",
+        "region": "Roscaelifer",
+        "youtubeId": "vW6aQyyCuCw",
+        "spotifyId": "4tqvK6aDdZSK1xt9YLrj7t",
+        "fandomUrl": "Triple_Threat_-_Instrumental",
+        "context": "Instrumental version of \"Triple Threat\""
+      }
+    ]
   }
 ]

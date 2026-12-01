@@ -5,7 +5,10 @@ import Dialog from "./Dialog";
 const history = [
   {
     date: "2026-12-01",
-    changes: ['Added "Gambit" album (Zenless Zone Zero)'],
+    changes: [
+      'Added "Gambit" album (Zenless Zone Zero)',
+      'Added "Triple Threat" album (Zenless Zone Zero)',
+    ],
   },
   {
     date: "2026-11-22",
