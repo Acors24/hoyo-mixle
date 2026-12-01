@@ -5099,5 +5099,32 @@
         "context": "Instrumental version of \"1% Low Battery Girl\""
       }
     ]
+  },
+  {
+    "title": "Gambit",
+    "songs": [
+      {
+        "id": 447,
+        "title": "Gambit (feat. Mishon)",
+        "playedAt": ["Media"],
+        "type": "Character",
+        "region": "Public Security",
+        "youtubeId": "I13l2EARFkY",
+        "spotifyId": "2uQnS8vuEXahhOdnfX9jVi",
+        "fandomUrl": "Gambit",
+        "context": "Severian EP"
+      },
+      {
+        "id": 448,
+        "title": "Gambit (Instrumental)",
+        "playedAt": ["Media"],
+        "type": "Character",
+        "region": "Public Security",
+        "youtubeId": "01csWtKUeTA",
+        "spotifyId": "2FLQD7GK64O7dIWvCwIglx",
+        "fandomUrl": "Gambit_-_Instrumental",
+        "context": "Instrumental version of \"Gambit\""
+      }
+    ]
   }
 ]

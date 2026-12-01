@@ -4,6 +4,10 @@ import Dialog from "./Dialog";
 
 const history = [
   {
+    date: "2026-12-01",
+    changes: ['Added "Gambit" album (Zenless Zone Zero)'],
+  },
+  {
     date: "2026-11-22",
     changes: [
       'Added a server status indicator in the bottom-left corner; green = "all good", red = "server didn\'t respond (history and proper dailies unavailable)"',
