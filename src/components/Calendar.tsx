@@ -206,10 +206,10 @@ export default function Calendar() {
                 <Link
                   id="index-link"
                   to="/index"
-                  search={{ game, id: selectedDaySong.song.id }}
+                  search={{ game, id: selectedDaySong.id }}
                 >
                   <div id="album">{selectedDaySong.album}</div>
-                  <div id="title">{selectedDaySong.song.title}</div>
+                  <div id="title">{selectedDaySong.title}</div>
                   <FiChevronRight id="link-icon" />
                 </Link>
               </>

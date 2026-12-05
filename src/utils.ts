@@ -234,7 +234,7 @@ function idToSong(id: number, albums: Album[]) {
   for (const album of albums) {
     const song = album.songs.find((song) => song.id === id);
     if (song) {
-      return { album: album.title, song };
+      return { ...song, album: album.title };
     }
   }
 }

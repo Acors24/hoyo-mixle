@@ -528,7 +528,7 @@ function EndSong({ day, game }: { day: number; game: Game }) {
     <div className="flex items-center gap-2 rounded">
       <div className="aspect-square h-12 rounded overflow-auto">
         <img
-          src={getYouTubeThumbnail(song.song.youtubeId)}
+          src={getYouTubeThumbnail(song.youtubeId)}
           alt=""
           className="object-cover h-full select-none pointer-events-none"
         />
@@ -540,9 +540,9 @@ function EndSong({ day, game }: { day: number; game: Game }) {
         <br />
         <span
           className="text-md sm:text-xl text-white text-nowrap"
-          title={song.song.title}
+          title={song.title}
         >
-          {song.song.title}
+          {song.title}
         </span>
       </div>
     </div>
@@ -910,10 +910,9 @@ function TrackSelectionSummary() {
   const histories = React.useMemo(() => {
     const histories: Record<
       Game,
-      {
+      ({
         album: string;
-        song: Song;
-      }[]
+      } & Song)[]
     > = {
       genshinImpact: [],
       honkaiStarRail: [],
@@ -940,10 +939,10 @@ function TrackSelectionSummary() {
     countBy(histories[tab], (item) => item.album),
   );
   const typeSummary = Object.fromEntries(
-    countBy(histories[tab], (item) => item.song.type),
+    countBy(histories[tab], (item) => item.type),
   );
   const regionSummary = Object.fromEntries(
-    countBy(histories[tab], (item) => item.song.region),
+    countBy(histories[tab], (item) => item.region),
   );
 
   return (
