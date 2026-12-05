@@ -422,7 +422,9 @@ function XRow({
                 {context && (
                   <ul className="text-slate-200 text-pretty list-disc list-inside">
                     {contextToList(context).map((contextItem) => (
-                      <li>{contextItem.replace(" > ", " - ")}</li>
+                      <li key={contextItem}>
+                        {contextItem.replace(" > ", " - ")}
+                      </li>
                     ))}
                   </ul>
                 )}
