@@ -1,8 +1,11 @@
 import random, { Random } from "random";
-import { Album, Game, ServerStatus, Song } from "./types";
+import { Album, DBResult, Game, ServerStatus, Song } from "./types";
 import { getDayOfYear } from "date-fns";
 import { fetchDailySongs } from "./api";
 import { useEffect, useState } from "react";
+import genshinImpactAlbums from "./assets/albums/genshin-impact.json";
+import honkaiStarRailAlbums from "./assets/albums/honkai-star-rail.json";
+import zenlessZoneZeroAlbums from "./assets/albums/zenless-zone-zero.json";
 
 const baseDate = new Date(2025, 0, 2);
 const today = new Date();
@@ -221,6 +224,30 @@ function updateCalendar(
   return calendar;
 }
 
+const albumSets: { [k in Game]: Album[] } = {
+  genshinImpact: genshinImpactAlbums,
+  honkaiStarRail: honkaiStarRailAlbums,
+  zenlessZoneZero: zenlessZoneZeroAlbums,
+};
+
+function idToSong(id: number, albums: Album[]) {
+  for (const album of albums) {
+    const song = album.songs.find((song) => song.id === id);
+    if (song) {
+      return { album: album.title, song };
+    }
+  }
+}
+
+function getSongFromHistory(game: Game, date: string, history: DBResult) {
+  const dayData = history.find((row) => row.date === date);
+  if (!dayData) {
+    return null;
+  }
+
+  return idToSong(dayData[game], albumSets[game]) ?? null;
+}
+
 export {
   getToday,
   getTodayDateString,
@@ -231,5 +258,7 @@ export {
   getSimplePlayerState,
   contextToList,
   updateCalendar,
-  useServerStatus
+  useServerStatus,
+  idToSong,
+  getSongFromHistory
 };

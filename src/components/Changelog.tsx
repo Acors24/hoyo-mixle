@@ -4,6 +4,12 @@ import Dialog from "./Dialog";
 
 const history = [
   {
+    date: "2026-12-05",
+    changes: [
+      "Temporarily added the yearly recap (content availability may vary depending on the server provider's mood). Check it out by clicking its icon in the sidebar!",
+    ],
+  },
+  {
     date: "2026-12-01",
     changes: [
       'Added "Gambit" album (Zenless Zone Zero)',

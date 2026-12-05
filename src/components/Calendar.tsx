@@ -1,15 +1,13 @@
 import { FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Dialog from "./Dialog";
 import { getDay, getDayOfYear, getDaysInMonth } from "date-fns";
-import { Album, DBResult, Game } from "../types";
+import { Game } from "../types";
 import { useState } from "react";
 import { useStorage } from "../StorageContext";
 import { useHistory } from "../api";
 import { CgSpinner } from "react-icons/cg";
 import { Link } from "@tanstack/react-router";
-import genshinImpactAlbums from "../assets/albums/genshin-impact.json";
-import honkaiStarRailAlbums from "../assets/albums/honkai-star-rail.json";
-import zenlessZoneZeroAlbums from "../assets/albums/zenless-zone-zero.json";
+import { getSongFromHistory } from "../utils";
 
 const monthNames = [
   "January",
@@ -60,30 +58,6 @@ function CalendarCell({
       {guesses}
     </div>
   );
-}
-
-const albumSets: { [k in Game]: Album[] } = {
-  genshinImpact: genshinImpactAlbums,
-  honkaiStarRail: honkaiStarRailAlbums,
-  zenlessZoneZero: zenlessZoneZeroAlbums,
-};
-
-function idToSong(id: number, albums: Album[]) {
-  for (const album of albums) {
-    const song = album.songs.find((song) => song.id === id);
-    if (song) {
-      return { album: album.title, song };
-    }
-  }
-}
-
-function getSongFromHistory(game: Game, date: string, history: DBResult) {
-  const dayData = history.find((row) => row.date === date);
-  if (!dayData) {
-    return null;
-  }
-
-  return idToSong(dayData[game], albumSets[game]) ?? null;
 }
 
 export default function Calendar() {

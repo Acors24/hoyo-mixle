@@ -354,6 +354,30 @@ li[data-album] table {
   }
 }
 
+@property --hue {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 0;
+}
+
+#recapBg {
+    --hue: 0;
+    background: radial-gradient(circle at center, #fff8 0%, transparent 5%) center / 2rem 2rem,
+    radial-gradient(circle at left 300%, hsl(var(--hue) 100 50), transparent),
+    radial-gradient(circle at right 300%, hsl(calc(var(--hue) + 90) 100 50), transparent);
+    animation: 20s infinite linear cycleColor;
+}
+
+@keyframes cycleColor {
+    from {
+        --hue: 0;
+    }
+
+    to {
+        --hue: 360;
+    }
+}
+
 @property --DM {
   syntax: "<color>";
   inherits: false;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DBResult } from "./types";
 import { getTodayDateString } from "./utils";
 
@@ -34,42 +34,59 @@ export async function fetchDailySongs() {
   }
 }
 
+let history: DBResult | null = null;
+let historyPromise: Promise<Response> | null = null;
+
+async function getHistory() {
+  if (history !== null) {
+    return history;
+  }
+
+  if (historyPromise === null) {
+    const fetchUrl = new URL(apiUrl);
+    fetchUrl.searchParams.append("all", "true");
+    historyPromise = fetch(fetchUrl);
+  }
+
+  const response = await historyPromise;
+  if (!response.ok) {
+    throw new Error();
+  }
+  history = (await response.clone().json()) as DBResult;
+  historyPromise = null;
+
+  return history;
+}
+
 export function useHistory(doFetch: boolean): {
   data: DBResult | null;
   pending: boolean;
   error: Error | null;
 } {
   const [data, setData] = useState<DBResult | null>(null);
-  const [pending, setPending] = useState<boolean>(doFetch);
+  const [pending, setPending] = useState<boolean>(false);
   const [error, setError] = useState<Error | null>(null);
 
-  if (data !== null || !doFetch) {
-    return { data, pending, error };
-  }
-
-  async function fetchHistory() {
-    const fetchUrl = new URL(apiUrl);
-    fetchUrl.searchParams.append("all", "true");
-
-    setError(null);
-    try {
-      const promise = fetch(fetchUrl);
+  useEffect(() => {
+    let ignore = false;
+    if (doFetch) {
       setPending(true);
-      const response = await promise;
-      if (!response.ok) {
-        throw new Error();
-      }
-      const fetchedData = (await response.json()) as DBResult;
-      setData(fetchedData);
-    } catch {
-      setError(new Error("Failed to fetch history. Try again later."));
-    } finally {
-      setPending(false);
+      getHistory()
+        .then(() => {
+          if (!ignore) setData(history);
+        })
+        .catch(() => {
+          if (!ignore)
+            setError(new Error("Failed to fetch history. Try again later."));
+        })
+        .finally(() => {
+          if (!ignore) setPending(false);
+        });
     }
-  }
+    return () => {
+      ignore = true;
+    };
+  }, [doFetch]);
 
-  if (!pending && !error) {
-    fetchHistory();
-  }
   return { data, pending, error };
 }

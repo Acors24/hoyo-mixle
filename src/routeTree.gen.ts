@@ -19,6 +19,7 @@ import { Route as IndexIndexImport } from './routes/index/index'
 // Create Virtual Routes
 
 const ZenlessZoneZeroLazyImport = createFileRoute('/zenless-zone-zero')()
+const RecapLazyImport = createFileRoute('/recap')()
 const HonkaiStarRailLazyImport = createFileRoute('/honkai-star-rail')()
 const GenshinImpactLazyImport = createFileRoute('/genshin-impact')()
 
@@ -31,6 +32,12 @@ const ZenlessZoneZeroLazyRoute = ZenlessZoneZeroLazyImport.update({
 } as any).lazy(() =>
   import('./routes/zenless-zone-zero.lazy').then((d) => d.Route),
 )
+
+const RecapLazyRoute = RecapLazyImport.update({
+  id: '/recap',
+  path: '/recap',
+  getParentRoute: () => rootRoute,
+} as any).lazy(() => import('./routes/recap.lazy').then((d) => d.Route))
 
 const HonkaiStarRailLazyRoute = HonkaiStarRailLazyImport.update({
   id: '/honkai-star-rail',
@@ -85,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HonkaiStarRailLazyImport
       parentRoute: typeof rootRoute
     }
+    '/recap': {
+      id: '/recap'
+      path: '/recap'
+      fullPath: '/recap'
+      preLoaderRoute: typeof RecapLazyImport
+      parentRoute: typeof rootRoute
+    }
     '/zenless-zone-zero': {
       id: '/zenless-zone-zero'
       path: '/zenless-zone-zero'
@@ -108,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/genshin-impact': typeof GenshinImpactLazyRoute
   '/honkai-star-rail': typeof HonkaiStarRailLazyRoute
+  '/recap': typeof RecapLazyRoute
   '/zenless-zone-zero': typeof ZenlessZoneZeroLazyRoute
   '/index': typeof IndexIndexRoute
 }
@@ -116,6 +131,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/genshin-impact': typeof GenshinImpactLazyRoute
   '/honkai-star-rail': typeof HonkaiStarRailLazyRoute
+  '/recap': typeof RecapLazyRoute
   '/zenless-zone-zero': typeof ZenlessZoneZeroLazyRoute
   '/index': typeof IndexIndexRoute
 }
@@ -125,6 +141,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/genshin-impact': typeof GenshinImpactLazyRoute
   '/honkai-star-rail': typeof HonkaiStarRailLazyRoute
+  '/recap': typeof RecapLazyRoute
   '/zenless-zone-zero': typeof ZenlessZoneZeroLazyRoute
   '/index/': typeof IndexIndexRoute
 }
@@ -135,6 +152,7 @@ export interface FileRouteTypes {
     | '/'
     | '/genshin-impact'
     | '/honkai-star-rail'
+    | '/recap'
     | '/zenless-zone-zero'
     | '/index'
   fileRoutesByTo: FileRoutesByTo
@@ -142,6 +160,7 @@ export interface FileRouteTypes {
     | '/'
     | '/genshin-impact'
     | '/honkai-star-rail'
+    | '/recap'
     | '/zenless-zone-zero'
     | '/index'
   id:
@@ -149,6 +168,7 @@ export interface FileRouteTypes {
     | '/'
     | '/genshin-impact'
     | '/honkai-star-rail'
+    | '/recap'
     | '/zenless-zone-zero'
     | '/index/'
   fileRoutesById: FileRoutesById
@@ -158,6 +178,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GenshinImpactLazyRoute: typeof GenshinImpactLazyRoute
   HonkaiStarRailLazyRoute: typeof HonkaiStarRailLazyRoute
+  RecapLazyRoute: typeof RecapLazyRoute
   ZenlessZoneZeroLazyRoute: typeof ZenlessZoneZeroLazyRoute
   IndexIndexRoute: typeof IndexIndexRoute
 }
@@ -166,6 +187,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GenshinImpactLazyRoute: GenshinImpactLazyRoute,
   HonkaiStarRailLazyRoute: HonkaiStarRailLazyRoute,
+  RecapLazyRoute: RecapLazyRoute,
   ZenlessZoneZeroLazyRoute: ZenlessZoneZeroLazyRoute,
   IndexIndexRoute: IndexIndexRoute,
 }
@@ -183,6 +205,7 @@ export const routeTree = rootRoute
         "/",
         "/genshin-impact",
         "/honkai-star-rail",
+        "/recap",
         "/zenless-zone-zero",
         "/index/"
       ]
@@ -195,6 +218,9 @@ export const routeTree = rootRoute
     },
     "/honkai-star-rail": {
       "filePath": "honkai-star-rail.lazy.tsx"
+    },
+    "/recap": {
+      "filePath": "recap.lazy.tsx"
     },
     "/zenless-zone-zero": {
       "filePath": "zenless-zone-zero.lazy.tsx"
