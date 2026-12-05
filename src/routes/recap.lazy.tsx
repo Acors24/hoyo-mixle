@@ -367,7 +367,7 @@ function GameIconButton({
 }) {
   return (
     <button
-      className={`overflow-auto p-2 bg-white/5 hover:bg-white/20 duration-200 rounded-xl ${highlight ? "bg-white/15" : ""}`}
+      className={`overflow-auto p-2 hover:bg-white/20 duration-200 rounded-xl ${highlight ? "bg-white/15" : "bg-white/5"}`}
       onClick={onClick}
     >
       <img
@@ -404,7 +404,7 @@ function TabSelector({ includeTotal, onTabChange }: TabSelectorProps) {
         onClick,
         <li className="col-span-3">
           <button
-            className={`text-sm md:text-xl overflow-auto w-full md:h-full px-4 py-2 md:px-10 bg-white/5 hover:bg-white/20 rounded-xl duration-200 ${selectedTab === "total" ? "bg-white/15" : ""}`}
+            className={`text-sm md:text-xl overflow-auto w-full md:h-full px-4 py-2 md:px-10 hover:bg-white/20 rounded-xl duration-200 ${selectedTab === "total" ? "bg-white/15" : "bg-white/5"}`}
             onClick={() => onClick("total")}
           >
             Total
@@ -1069,7 +1069,7 @@ function AlbumsAndTracksAdded() {
 function UpdateAmount() {
   return (
     <Section title="Total updates">
-      <BigNumberWIthLabel num={39} label="updates" />
+      <BigNumberWIthLabel num={40} label="updates" />
       <Comment>GitHub CPU minutes well-wasted</Comment>
     </Section>
   );
@@ -1078,7 +1078,7 @@ function UpdateAmount() {
 function ServerUptime() {
   return (
     <Section title="Server uptime">
-      <BigNumberWIthLabel num={"50%"} label="estimated uptime" />
+      <BigNumberWIthLabel num={"90%"} label="estimated uptime" />
       <Comment>
         Thanks, Cloudflare <FaCloudflare className="inline" />
       </Comment>
