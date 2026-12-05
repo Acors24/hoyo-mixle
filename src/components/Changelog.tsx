@@ -7,6 +7,7 @@ const history = [
     date: "2026-12-05",
     changes: [
       "Temporarily added the yearly recap (content availability may vary depending on the server provider's mood). Check it out by clicking its icon in the sidebar!",
+      'Adjusted YouTube ID of "Star Odyssey" for a better thumbnail (Genshin Impact)'
     ],
   },
   {
