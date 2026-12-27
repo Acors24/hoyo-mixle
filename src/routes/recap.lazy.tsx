@@ -1065,7 +1065,7 @@ function AlbumsAndTracksAdded() {
 function UpdateAmount() {
   return (
     <Section title="Total updates">
-      <BigNumberWIthLabel num={40} label="updates" />
+      <BigNumberWIthLabel num={41} label="updates" />
       <Comment>GitHub CPU minutes well-wasted</Comment>
     </Section>
   );
