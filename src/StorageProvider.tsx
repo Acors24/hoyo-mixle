@@ -1,7 +1,8 @@
 import { useEffect, useReducer } from "react";
 import { StorageReducer } from "./StorageReducer";
 import { StorageContext } from "./StorageContext";
-import { Game, LocalStorage } from "./types";
+import { GameList, LocalStorage } from "./types";
+import { getDaysInYear } from "date-fns";
 
 import { getToday, getTodayDateString } from "./utils";
 
@@ -145,8 +146,9 @@ export default function StorageProvider({
 
     // Initialize calendar data or migrate from old storage
     const currentYear = getToday().getUTCFullYear();
-    for (const game in playerData.gameData) {
-      playerData.gameData[game as Game].calendar ??= {};
+    for (const game of GameList) {
+      const gameData = playerData.gameData[game];
+      gameData.calendar ??= {};
 
       const oldCalendarStorage = localStorage.getItem("hoyo-mixle-calendar");
       if (oldCalendarStorage !== null) {
@@ -154,16 +156,25 @@ export default function StorageProvider({
           string,
           Record<string, number[]>
         >;
-        const gameOldCalendar = oldCalendar[game as Game];
+        const gameOldCalendar = oldCalendar[game];
 
         if (gameOldCalendar === undefined) {
           continue;
         }
 
-        playerData.gameData[game as Game].calendar = { ...gameOldCalendar };
+        gameData.calendar = { ...gameOldCalendar };
       } else {
-        playerData.gameData[game as Game].calendar[currentYear] ??=
-          Array(366).fill(0);
+        const daysInYear = getDaysInYear(getToday());
+        gameData.calendar[currentYear] ??= Array(daysInYear).fill(0);
+      }
+
+      for (const yearStr in gameData.calendar) {
+        const year = Number(yearStr);
+        const daysInYear = getDaysInYear(new Date(year, 0, 1));
+        gameData.calendar[yearStr] = gameData.calendar[yearStr].slice(
+          0,
+          daysInYear,
+        );
       }
     }
     localStorage.removeItem("hoyo-mixle-calendar");

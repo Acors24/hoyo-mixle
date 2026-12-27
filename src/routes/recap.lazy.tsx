@@ -3,7 +3,7 @@ import { createLazyFileRoute } from "@tanstack/react-router";
 import { CgChevronDoubleDown, CgSpinner } from "react-icons/cg";
 import { useStorage } from "../StorageContext";
 import { Album, Game, Song } from "../types";
-import { addDays, formatISO, getDaysInYear, isLeapYear } from "date-fns";
+import { addDays, formatISO } from "date-fns";
 import genshinImpactIcon from "../assets/icons/genshin-impact.png";
 import honkaiStarRailIcon from "../assets/icons/honkai-star-rail.png";
 import zenlessZoneZeroIcon from "../assets/icons/zenless-zone-zero.png";
@@ -40,10 +40,7 @@ function groupScores(yearData: number[], excludeSkips: boolean): Array<Streak> {
   let accType = getScoreType(yearData[0]);
   let accLength = 1;
 
-  // TODO: fix calendar length aaaaaaaaa
-  const firstDayOfYear = new Date(YEAR, 0, 1);
-  const daysInYear = getDaysInYear(firstDayOfYear);
-  for (let day = 1; day < daysInYear; day++) {
+  for (let day = 1; day < yearData.length; day++) {
     let curType = getScoreType(yearData[day]);
 
     if (excludeSkips && curType === "skip") continue;
@@ -346,8 +343,7 @@ type Sums = {
 };
 
 function sumScores(data: number[]): Sums {
-  const corrected = isLeapYear(new Date(YEAR, 0, 1)) ? data : data.slice(0, -1);
-  const mapped = corrected.map(getScoreType);
+  const mapped = data.map(getScoreType);
 
   return {
     win: mapped.filter((type) => type === "win").length,
